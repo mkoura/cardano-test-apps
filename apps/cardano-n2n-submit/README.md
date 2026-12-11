@@ -51,5 +51,5 @@ and pass the corresponding `-linux-musl` target. Use that same `TARGET` for
 `make smoke` on the target architecture.
 
 See the [workspace release instructions](../../README.md#releasing-an-app).
-To upload manually, use Twine on the publishing host and pass it the wheel
-files for one version from `dist/cardano-n2n-submit/`.
+To upload prebuilt wheels from a publishing host, run
+`make publish APP=cardano-n2n-submit` from the workspace root.

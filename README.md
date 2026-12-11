@@ -45,3 +45,18 @@ Alpine selects musllinux wheels automatically. On NixOS with a glibc Python,
 you can select the statically linked musl executable explicitly with
 `uv pip install --only-binary=:all: --python-platform x86_64-unknown-linux-musl <app>`
 (use `aarch64-unknown-linux-musl` on ARM64).
+
+### Publish from a local host
+
+Put the prebuilt wheels for one app version in `dist/<app>/`, or pass
+`DIST_DIR=/path/to/wheels`. In the workspace root, run:
+
+```sh
+make publish APP=create-script-context
+```
+
+The target checks the wheels before uploading them with Twine on the host's
+`PATH`. It needs no Rust toolchain or build environment. Use your normal Twine
+credentials and repository configuration, for example `TWINE_REPOSITORY=testpypi`
+for a TestPyPI upload. To use the Twine installed by `make install`, pass
+`TWINE=.venv/bin/twine`.

@@ -2,6 +2,7 @@
 
 UV ?= uv
 CARGO ?= cargo
+TWINE ?= twine
 APP ?= create-script-context
 APP_DIR := apps/$(APP)
 VENV := .venv
@@ -14,7 +15,7 @@ WHEEL_PREFIX = $(subst -,_,$(APP))
 
 .PHONY: help
 help:
-	@echo "make install | lint | test | build APP=<name> | smoke APP=<name>"
+	@echo "make install | lint | test | build APP=<name> | smoke APP=<name> | publish APP=<name>"
 
 .PHONY: install
 install:
@@ -54,3 +55,23 @@ smoke:
 	if [ -f "$(APP_DIR)/smoke.py" ]; then \
 		"$$tmp/bin/python" "$(APP_DIR)/smoke.py" "$$tmp/bin/$(APP)"; \
 	fi
+
+.PHONY: publish
+publish:
+	@set -eu; \
+	set -- "$(DIST_DIR)"/$(WHEEL_PREFIX)-*-py3-none-m*linux_*.whl; \
+	if [ ! -f "$$1" ]; then \
+		echo "No $(APP) wheels found in $(DIST_DIR)." >&2; \
+		exit 1; \
+	fi; \
+	release=$${1##*/}; \
+	release=$${release%%-py3-none-*}; \
+	for wheel do \
+		case "$${wheel##*/}" in \
+			"$$release"-py3-none-*) ;; \
+			*) echo "Select wheels from a single version using DIST_DIR." >&2; exit 1 ;; \
+		esac; \
+	done; \
+	command -v "$(TWINE)" >/dev/null || { echo "Twine not found on PATH." >&2; exit 1; }; \
+	"$(TWINE)" check --strict "$$@"; \
+	"$(TWINE)" upload "$$@"
