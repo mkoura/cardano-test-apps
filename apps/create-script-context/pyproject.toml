@@ -11,6 +11,10 @@ requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 
+[project.urls]
+Repository = "https://github.com/mkoura/cardano-test-apps"
+Documentation = "https://github.com/mkoura/cardano-test-apps/tree/master/apps/create-script-context#readme"
+
 [tool.maturin]
 bindings = "bin"
 strip = true

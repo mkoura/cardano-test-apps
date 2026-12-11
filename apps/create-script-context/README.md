@@ -38,4 +38,5 @@ From the workspace root, `cargo build --locked --release -p create-script-contex
 standalone executable. Run `make install build smoke APP=create-script-context` to build and
 install-test a wheel in `dist/create-script-context/`.
 
-See the [workspace release instructions](../../README.md#releasing-an-app) for publication.
+See the [workspace release instructions](https://github.com/mkoura/cardano-test-apps#releasing-an-app)
+for publication.

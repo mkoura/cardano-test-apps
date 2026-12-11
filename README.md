@@ -35,9 +35,10 @@ app's directory receives the installed executable as its first argument.
 
 Each app has its own tags, in the form `<app>-v<version>`. For example,
 `create-script-context-v0.1.0` releases the `create-script-context` wheel.
-Configure PyPI Trusted Publishing for the app's project with `wheels.yml` and
-the `pypi` environment. Run **Wheels** on the app's tag, select the app, and
-enable **Publish to PyPI**. The workflow builds and publishes only that app's
+Configure [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)
+for each app with owner `mkoura`, repository `cardano-test-apps`, workflow
+`wheels.yml`, and environment `pypi`. Run **Wheels** on the app's tag, select the
+app, and enable **Publish to PyPI**. The workflow builds and publishes only that app's
 manylinux (glibc 2.28+) and musllinux (musl 1.2+, including Alpine) wheels for
 Linux x86-64 and ARM64. Every app gets both wheel types.
 

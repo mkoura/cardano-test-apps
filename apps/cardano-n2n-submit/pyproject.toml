@@ -12,7 +12,8 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 
 [project.urls]
-"Original repository" = "https://github.com/mkoura/cardano-n2n-submit"
+Repository = "https://github.com/mkoura/cardano-test-apps"
+Documentation = "https://github.com/mkoura/cardano-test-apps/tree/master/apps/cardano-n2n-submit#readme"
 
 [tool.maturin]
 bindings = "bin"

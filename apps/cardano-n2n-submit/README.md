@@ -37,7 +37,8 @@ ordinary inputs and outputs were unaffected.
 
 ## Build and release
 
-From the [workspace root](../../), run `cargo build --locked --release -p cardano-n2n-submit`
+From the [workspace root](https://github.com/mkoura/cardano-test-apps),
+run `cargo build --locked --release -p cardano-n2n-submit`
 to build the executable from source, or build and test a wheel:
 
 ```sh
@@ -50,6 +51,6 @@ Rust target and pass it as `TARGET` to `make build`. For a musllinux wheel, inst
 and pass the corresponding `-linux-musl` target. Use that same `TARGET` for
 `make smoke` on the target architecture.
 
-See the [workspace release instructions](../../README.md#releasing-an-app).
+See the [workspace release instructions](https://github.com/mkoura/cardano-test-apps#releasing-an-app).
 To upload prebuilt wheels from a publishing host, run
 `make publish APP=cardano-n2n-submit` from the workspace root.
