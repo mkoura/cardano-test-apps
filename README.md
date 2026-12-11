@@ -49,15 +49,17 @@ you can select the statically linked musl executable explicitly with
 
 ### Publish from a local host
 
-Put the prebuilt wheels for one app version in `dist/<app>/`, or pass
+Put the prebuilt wheels in `dist/<app>/`, or pass
 `DIST_DIR=/path/to/wheels`. In the workspace root, run:
 
 ```sh
 make publish APP=create-script-context
 ```
 
-The target checks the wheels before uploading them with Twine on the host's
-`PATH`. It needs no Rust toolchain or build environment. Use your normal Twine
-credentials and repository configuration, for example `TWINE_REPOSITORY=testpypi`
-for a TestPyPI upload. To use the Twine installed by `make install`, pass
-`TWINE=.venv/bin/twine`.
+The target checks all matching wheels for the app, then runs
+`twine upload --skip-existing`. Previously uploaded files can stay in the
+directory; any matching wheels that are missing from the destination index
+will be uploaded. It uses Twine on the host's `PATH` and needs no Rust toolchain
+or build environment. Use your normal Twine credentials and repository
+configuration, for example `TWINE_REPOSITORY=testpypi` for a TestPyPI upload.
+To use the Twine installed by `make install`, pass `TWINE=.venv/bin/twine`.

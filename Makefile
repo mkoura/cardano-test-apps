@@ -64,14 +64,6 @@ publish:
 		echo "No $(APP) wheels found in $(DIST_DIR)." >&2; \
 		exit 1; \
 	fi; \
-	release=$${1##*/}; \
-	release=$${release%%-py3-none-*}; \
-	for wheel do \
-		case "$${wheel##*/}" in \
-			"$$release"-py3-none-*) ;; \
-			*) echo "Select wheels from a single version using DIST_DIR." >&2; exit 1 ;; \
-		esac; \
-	done; \
 	command -v "$(TWINE)" >/dev/null || { echo "Twine not found on PATH." >&2; exit 1; }; \
 	"$(TWINE)" check --strict "$$@"; \
-	"$(TWINE)" upload "$$@"
+	"$(TWINE)" upload --skip-existing "$$@"
