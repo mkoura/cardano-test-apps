@@ -2,6 +2,7 @@
 
 UV ?= uv
 CARGO ?= cargo
+RUSTUP ?= rustup
 TWINE ?= twine
 APP ?= create-script-context
 APP_DIR := apps/$(APP)
@@ -9,6 +10,7 @@ VENV := .venv
 PY := $(VENV)/bin/python
 DIST_DIR ?= dist/$(APP)
 TARGET ?=
+HOST_TARGET_PREFIX = $(shell uname -m)-unknown-linux
 MUSL_TARGET = $(filter %-linux-musl,$(TARGET))
 WHEEL_COMPATIBILITY = $(if $(MUSL_TARGET),musllinux_1_2,manylinux_2_28)
 WHEEL_PREFIX = $(subst -,_,$(APP))
@@ -16,6 +18,7 @@ WHEEL_PREFIX = $(subst -,_,$(APP))
 .PHONY: help
 help:
 	@echo "make install | lint | test | build APP=<name> | smoke APP=<name> | publish APP=<name>"
+	@echo "build produces manylinux and musllinux wheels for the host, or one wheel with TARGET=<triple>."
 
 .PHONY: install
 install:
@@ -33,9 +36,17 @@ test:
 
 .PHONY: build
 build:
+ifeq ($(strip $(TARGET)),)
+	@if command -v "$(RUSTUP)" >/dev/null 2>&1; then \
+		"$(RUSTUP)" target add "$(HOST_TARGET_PREFIX)-gnu" "$(HOST_TARGET_PREFIX)-musl"; \
+	fi
+	$(MAKE) build TARGET="$(HOST_TARGET_PREFIX)-gnu"
+	$(MAKE) build TARGET="$(HOST_TARGET_PREFIX)-musl"
+else
 	cd "$(APP_DIR)" && PATH="$(abspath $(VENV))/bin:$$PATH" "$(abspath $(VENV))/bin/maturin" build \
 		--release --locked --zig --compatibility "$(WHEEL_COMPATIBILITY)" \
-		$(if $(TARGET),--target "$(TARGET)") --out "$(abspath $(DIST_DIR))"
+		--target "$(TARGET)" --out "$(abspath $(DIST_DIR))"
+endif
 
 .PHONY: smoke
 smoke:

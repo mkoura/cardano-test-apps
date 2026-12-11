@@ -61,12 +61,10 @@ jobs:
         run: |
           make lint test
           make install build smoke
-      - name: Build and smoke-test musllinux wheels
+      - name: Smoke-test musllinux wheel
         env:
           MUSL_TARGET: ${{ matrix.arch }}-unknown-linux-musl
-        run: |
-          rustup target add "$MUSL_TARGET"
-          make build smoke TARGET="$MUSL_TARGET"
+        run: make smoke TARGET="$MUSL_TARGET"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: wheel-${{ matrix.app }}-${{ matrix.arch }}

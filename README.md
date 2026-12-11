@@ -10,17 +10,20 @@ installable binary wheels.
 
 ## Development
 
-Run `cargo test --locked --workspace` to test the workspace. To build and test
-a wheel for an app locally:
+Run `cargo test --locked --workspace` to test the workspace. To build wheels
+and smoke-test the native one:
 
 ```sh
 make install
 make build smoke APP=create-script-context
 ```
 
-Wheels are written to `dist/<app>/`. `make smoke` installs a wheel into a fresh
-virtualenv and runs the app. To build and test a musllinux wheel, pass the
-installed Rust target, for example `TARGET=x86_64-unknown-linux-musl`.
+`make build` writes both manylinux and musllinux wheels for the host
+architecture to `dist/<app>/`. It installs the Rust targets if `rustup` is
+available. Set `TARGET` to an installed Rust target to build just one wheel.
+`make smoke` installs and runs the native wheel in a fresh virtualenv. To
+smoke-test the musllinux wheel on a glibc host, pass the matching target, for
+example `TARGET=x86_64-unknown-linux-musl`.
 
 ## Adding an app
 

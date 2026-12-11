@@ -35,8 +35,8 @@ last in the redeemer. The legacy validator uses this position to distinguish pay
 ## Build and release
 
 From the workspace root, `cargo build --locked --release -p create-script-context` builds the
-standalone executable. Run `make install build smoke APP=create-script-context` to build and
-install-test a wheel in `dist/create-script-context/`.
+standalone executable. Run `make install build smoke APP=create-script-context` to build
+both Linux wheels in `dist/create-script-context/` and smoke-test the native one.
 
 See the [workspace release instructions](https://github.com/mkoura/cardano-test-apps#releasing-an-app)
 for publication.

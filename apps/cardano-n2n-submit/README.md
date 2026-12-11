@@ -39,17 +39,16 @@ ordinary inputs and outputs were unaffected.
 
 From the [workspace root](https://github.com/mkoura/cardano-test-apps),
 run `cargo build --locked --release -p cardano-n2n-submit`
-to build the executable from source, or build and test a wheel:
+to build the executable from source, or build both Linux wheels and
+smoke-test the native one:
 
 ```sh
 make install
 make build smoke APP=cardano-n2n-submit
 ```
 
-To cross-build the ARM64 wheel on x86-64, install the `aarch64-unknown-linux-gnu`
-Rust target and pass it as `TARGET` to `make build`. For a musllinux wheel, install
-and pass the corresponding `-linux-musl` target. Use that same `TARGET` for
-`make smoke` on the target architecture.
+To cross-build for ARM64, install and pass `TARGET=aarch64-unknown-linux-gnu`
+for manylinux or `TARGET=aarch64-unknown-linux-musl` for musllinux.
 
 See the [workspace release instructions](https://github.com/mkoura/cardano-test-apps#releasing-an-app).
 To upload prebuilt wheels from a publishing host, run
