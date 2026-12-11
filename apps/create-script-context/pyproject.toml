@@ -1,0 +1,16 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "create-script-context"
+dynamic = ["version"]
+description = "Generate Plutus V1 context-equivalence test redeemers from Conway transactions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[tool.maturin]
+bindings = "bin"
+strip = true

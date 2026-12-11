@@ -1,0 +1,19 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "cardano-n2n-submit"
+dynamic = ["version"]
+description = "Offer signed Cardano transactions over the node-to-node protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.urls]
+"Original repository" = "https://github.com/mkoura/cardano-n2n-submit"
+
+[tool.maturin]
+bindings = "bin"
+strip = true

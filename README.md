@@ -1,0 +1,47 @@
+# Cardano Test Apps
+
+Small standalone tools for Cardano testing. Each app has its own version and
+installable binary wheels.
+
+| App | Purpose |
+| --- | --- |
+| [`cardano-n2n-submit`](apps/cardano-n2n-submit/) | Offer a signed Conway or Dijkstra transaction to a node over the node-to-node protocol. |
+| [`create-script-context`](apps/create-script-context/) | Generate Plutus V1 redeemers for the Conway context-equivalence tests. |
+
+## Development
+
+Run `cargo test --locked --workspace` to test the workspace. To build and test
+a wheel for an app locally:
+
+```sh
+make install
+make build smoke APP=create-script-context
+```
+
+Wheels are written to `dist/<app>/`. `make smoke` installs a wheel into a fresh
+virtualenv and runs the app. To build and test a musllinux wheel, pass the
+installed Rust target, for example `TARGET=x86_64-unknown-linux-musl`.
+
+## Adding an app
+
+Add a Cargo binary package under `apps/<name>/`. The workspace picks it up
+automatically. To ship wheels, add the app's `pyproject.toml` with Maturin's
+`bin` bindings and use the same name for the Cargo package, Python distribution
+and executable. Add the name to the PR matrix and manual selector in
+[`wheels.yml`](.github/workflows/wheels.yml). An optional `smoke.py` in the
+app's directory receives the installed executable as its first argument.
+
+## Releasing an app
+
+Each app has its own tags, in the form `<app>-v<version>`. For example,
+`create-script-context-v0.1.0` releases the `create-script-context` wheel.
+Configure PyPI Trusted Publishing for the app's project with `wheels.yml` and
+the `pypi` environment. Run **Wheels** on the app's tag, select the app, and
+enable **Publish to PyPI**. The workflow builds and publishes only that app's
+manylinux (glibc 2.28+) and musllinux (musl 1.2+, including Alpine) wheels for
+Linux x86-64 and ARM64. Every app gets both wheel types.
+
+Alpine selects musllinux wheels automatically. On NixOS with a glibc Python,
+you can select the statically linked musl executable explicitly with
+`uv pip install --only-binary=:all: --python-platform x86_64-unknown-linux-musl <app>`
+(use `aarch64-unknown-linux-musl` on ARM64).
